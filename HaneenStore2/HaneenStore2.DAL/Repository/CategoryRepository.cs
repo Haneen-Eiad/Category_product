@@ -1,0 +1,50 @@
+﻿using HaneenStore2.DAL.Data;
+using HaneenStore2.DAL.Models;
+using Microsoft.EntityFrameworkCore;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace HaneenStore2.DAL.Repository
+{
+    public class CategoryRepository : ICategoryRepository
+    {
+        private readonly ApplicationDbContext _context;
+
+        public CategoryRepository(ApplicationDbContext context)
+        {
+            _context = context;
+        }
+
+        public async Task <Category> CreateAync(Category Request)
+        {
+          await  _context.AddAsync(Request);
+             await _context.SaveChangesAsync();
+            return Request;
+        }
+
+        public async Task<List<Category>> GetAllAsync()
+        {
+           return await _context.Categories.Include(c => c.Translations).Include(c => c.User).ToListAsync();
+        }
+
+        public async Task<Category?> FindbyIdAsync(int Id)
+        {
+            return await _context.Categories.Include(c => c.Translations) .FirstOrDefaultAsync(c => c.Id == Id);
+        }
+        public async Task DeleteAsync(Category category)
+        {
+            _context.Categories.Remove(category);
+            await _context.SaveChangesAsync();
+        }
+        public async Task<Category?> UpdateAsync(Category category)
+        {
+            _context.Categories.Update(category);
+            await _context.SaveChangesAsync();
+            return category;
+        }
+
+    }
+}

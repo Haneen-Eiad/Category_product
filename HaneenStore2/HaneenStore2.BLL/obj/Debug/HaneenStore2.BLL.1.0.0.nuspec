@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
+  <metadata>
+    <id>HaneenStore2.BLL</id>
+    <version>1.0.0</version>
+    <authors>HaneenStore2.BLL</authors>
+    <description>Package Description</description>
+    <repository type="git" commit="099e57bad6afc6d64cbb9f72036e1cbf1a4d1705" />
+    <dependencies>
+      <group targetFramework="net9.0">
+        <dependency id="HaneenStore2.DAL" version="1.0.0" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.AspNetCore.Authentication.JwtBearer" version="9.0.1" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="C:\Users\USER\Desktop\all\desktop\newWeb\BE\API\s14\Try1-project\HaneenStore2\HaneenStore2.BLL\bin\Debug\net9.0\HaneenStore2.BLL.dll" target="lib\net9.0\HaneenStore2.BLL.dll" />
+  </files>
+</package>
